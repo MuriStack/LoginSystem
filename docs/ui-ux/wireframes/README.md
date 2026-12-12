@@ -1,23 +1,21 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+# Esboço de navegação
 
-# Esboços das telas
+[Voltar à documentação visual](../README.md)
 
-[LoginSystem](../../../README.md) · [Interface e experiência de uso](../README.md)
-
-Repare na posição dos controles e nas informações disponíveis.
+O esboço abaixo representa a organização geral das telas e dos controles da aplicação.
 
 ```text
 +----------------------+---------------------------+
-| Horizon Earth        | Usuário                   |
-| Marca e identidade   | Senha [mostrar/ocultar]   |
-|                      | [ Entrar no Sistema ]     |
-|                      | Cadastre-se               |
-|                      | [Google]                   |
+| LoginSystem          | Usuário                   |
+| Identidade visual    | Senha [mostrar/ocultar]   |
+|                      | [ Entrar ]                |
+|                      | Criar conta               |
+|                      | [Entrar com Google]       |
 +----------------------+---------------------------+
                             |
                             v
                      Painel da sessão
-                     Usuário, horário e [Sair]
+                     Usuário e [Sair]
 ```
 
-[Mockups versionados](../mockups/README.md).
+Consulte também as [propostas visuais](../mockups/README.md).
