@@ -1,26 +1,20 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
-
 # Banco de dados
 
-[LoginSystem](../README.md)
+[Voltar ao LoginSystem](../README.md)
 
-O LoginSystem utiliza MySQL para armazenar contas autenticadas por senha ou pelo Google.
-
-## Modelagem
-
-- [Diagrama entidade-relacionamento (DER)](DER/README.md)
-- [Diagrama do modelo lógico (DL)](DL/README.md)
-- [Scripts SQL](scripts/README.md)
+O LoginSystem utiliza MySQL para armazenar as contas autenticadas por senha ou por uma conta Google.
 
 ## Estrutura
 
-- Banco: `loginsystem`
-- Tabela: `usuarios`
+- Banco de dados: `loginsystem`
+- Tabela principal: `usuarios`
 - Engine: InnoDB
 - Codificação: `utf8mb4`
 
-O banco é exclusivo do LoginSystem e não possui relacionamento SQL com o banco da Agenda de Contatos.
+O banco é utilizado exclusivamente pela aplicação.
 
-## Instalação
+## Script SQL
 
-Em uma instalação nova, o `run.sh` utiliza automaticamente o [script de criação](scripts/schema.sql). Para configuração manual, consulte as instruções de execução no [README principal](../README.md).
+O esquema inicial está disponível em [scripts/schema.sql](scripts/schema.sql). Em uma instalação nova, o script `run.sh` prepara automaticamente o banco e a tabela.
+
+Para executar a aplicação sem o script de inicialização, configure as propriedades de conexão em `resources/db.properties`. Consulte também os requisitos e as instruções de execução no [README principal](../README.md).
