@@ -5,7 +5,7 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
 printf '==================================\n'
-printf '       HORIZON LOGIN SYSTEM\n'
+printf '       LOGIN SYSTEM\n'
 printf '==================================\n'
 
 if ! command -v java >/dev/null 2>&1; then
@@ -22,6 +22,11 @@ else
 fi
 if [[ ! "$JAVA_MAJOR" =~ ^[0-9]+$ ]] || (( JAVA_MAJOR < 17 )); then
     printf 'ERRO: é necessário Java 17 ou superior (encontrado: %s).\n' "${JAVA_VERSION:-desconhecido}" >&2
+    exit 1
+fi
+
+if ! command -v mvn >/dev/null 2>&1; then
+    printf 'ERRO: instale o Apache Maven e disponibilize o comando mvn no PATH.\\n' >&2
     exit 1
 fi
 
@@ -133,4 +138,4 @@ SQL
 fi
 
 printf 'Iniciando aplicação...\n'
-exec ./mvnw -q javafx:run
+exec mvn -q javafx:run
