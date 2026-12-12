@@ -26,7 +26,7 @@ if [[ ! "$JAVA_MAJOR" =~ ^[0-9]+$ ]] || (( JAVA_MAJOR < 17 )); then
 fi
 
 if ! command -v mvn >/dev/null 2>&1; then
-    printf 'ERRO: instale o Apache Maven e disponibilize o comando mvn no PATH.\\n' >&2
+    printf 'ERRO: instale o Apache Maven e disponibilize o comando mvn no PATH.\n' >&2
     exit 1
 fi
 
