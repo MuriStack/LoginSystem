@@ -1,14 +1,13 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/acesso.svg" width="34" height="34" alt="">
-
 # Ícones
 
-[LoginSystem](../../README.md) · [Imagens e recursos visuais](../README.md)
+[Voltar aos recursos da aplicação](../README.md)
 
-Ícones utilizados nas interfaces e nas janelas da aplicação.
-
-## Arquivos e finalidade
+Ícones utilizados nas interfaces e nas janelas do LoginSystem.
 
 | Arquivo | Finalidade |
-| :--- | :--- |
-| [cadeado.png](cadeado.png) | Imagem ou proposta visual: cadeado.png. |
-| [pessoa.png](pessoa.png) | Imagem ou proposta visual: pessoa.png. |
+| --- | --- |
+| [cadeado.png](cadeado.png) | Ícone relacionado à autenticação. |
+| [pessoa.png](pessoa.png) | Ícone relacionado ao usuário. |
+| [olho.png](olho.png) | Exibição da senha. |
+| [olho-fechado.png](olho-fechado.png) | Ocultação da senha. |
+| [globo.png](globo.png) | Identificação da opção de login Google. |
