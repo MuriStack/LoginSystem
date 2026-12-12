@@ -76,18 +76,21 @@ A autenticação local funciona sem qualquer configuração do Google. Para habi
 
 O fluxo utiliza OAuth 2.0 com PKCE e abre o navegador padrão para autenticação. As credenciais reais devem permanecer no arquivo local `resources/google.properties`, que é ignorado pelo Git.
 
-Contas Google são registradas na tabela `usuarios) com o provedor e o identificador da conta. O sistema não associa automaticamente uma conta Google a uma conta local já existente com o mesmo e-mail.
+Contas Google são registradas na tabela `usuarios` com o provedor e o identificador da conta. O sistema não associa automaticamente uma conta Google a uma conta local já existente com o mesmo e-mail.
 
 ## Estrutura do projeto
 
 ```text
 LoginSystem/
 ├── database/
+│   ├── DER/
+│   ├── DL/
 │   ├── scripts/
 │   └── README.md
 ├── docs/
 │   ├── diagrams/
-│   └── ui-ux/
+│   ├── ui-ux/
+│   └── uml/
 ├── lib/
 ├── resources/
 ├── src/
@@ -102,6 +105,7 @@ LoginSystem/
 
 - [Banco de dados e configuração](database/README.md)
 - [Arquitetura e fluxo de autenticação](docs/diagrams/README.md)
+- [Relações entre os componentes](docs/uml/README.md)
 - [Interface e propostas visuais](docs/ui-ux/README.md)
 
 ## Segurança
