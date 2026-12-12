@@ -1,15 +1,9 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
-
 # Interface e experiência de uso
 
-[LoginSystem](../../README.md) · [Documentação do projeto](../README.md)
+[Voltar ao LoginSystem](../../README.md)
 
-Planejamento das interfaces e da experiência do usuário.
+Esta seção reúne referências visuais utilizadas durante a evolução da interface.
 
-## Onde encontrar cada parte
+## Propostas visuais
 
-| Pasta | O que você encontra |
-| :--- | :--- |
-| [mockups/](mockups/README.md) | Representações visuais detalhadas da aparência das telas. |
-| [prototypes/](prototypes/README.md) | Protótipos e registros da navegação e interação entre telas. |
-| [wireframes/](wireframes/README.md) | Esboços da disposição dos componentes e da estrutura das telas. |
+Os arquivos disponíveis em [mockups/](mockups/README.md) registram diferentes propostas de layout. Eles são referências de design e não capturas da aplicação em execução.
