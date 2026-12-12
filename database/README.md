@@ -13,6 +13,11 @@ O LoginSystem utiliza MySQL para armazenar as contas autenticadas por senha ou p
 
 O banco é utilizado exclusivamente pela aplicação.
 
+## Modelagem
+
+- [Modelo entidade-relacionamento](DER/README.md)
+- [Modelo lógico](DL/README.md)
+
 ## Script SQL
 
 O esquema inicial está disponível em [scripts/schema.sql](scripts/schema.sql). Em uma instalação nova, o script `run.sh` prepara automaticamente o banco e a tabela.
