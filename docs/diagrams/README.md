@@ -1,20 +1,18 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+# Arquitetura e fluxo de autenticação
 
-# Arquitetura e fluxos
+[Voltar ao LoginSystem](../../README.md)
 
-[LoginSystem](../../README.md) · [Documentação do projeto](../README.md)
-
-Acompanhe o fluxo do programa do início ao resultado.
+O fluxo abaixo apresenta o caminho principal de autenticação, desde a tela inicial até a criação da sessão do usuário.
 
 ```mermaid
 flowchart TD
     A["TelaLogin"] --> B{"Forma de entrada"}
     B -->|"Senha"| C["Autenticacao e UsuarioDAO verificam a conta"]
-    B -->|"Google"| D["AutenticacaoGoogle abre navegador externo"]
+    B -->|"Google"| D["AutenticacaoGoogle abre o navegador"]
     D --> E["Sistema localiza ou cria conta vinculada"]
     C --> F{"Sessão criada?"}
     E --> F
     F -->|"Não"| G["A tela informa a falha"]
-    F -->|"Sim"| H["PainelPrincipal mostra a sessão"]
+    F -->|"Sim"| H["PainelPrincipal apresenta a sessão"]
     H -->|"Sair"| A
 ```
