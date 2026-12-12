@@ -1,23 +1,15 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/acesso.svg" width="34" height="34" alt="">
+# Código da aplicação
 
-# Código do LoginSystem
+[Voltar ao LoginSystem](../../README.md) · [Código-fonte](../README.md)
 
-[LoginSystem](../../README.md) · [Código-fonte](../README.md)
+O código está organizado por responsabilidade.
 
-Tela de login, autenticação e painel da sessão em JavaFX.
+| Diretório | Responsabilidade |
+| --- | --- |
+| [auth/](auth/) | Autenticação local e integração opcional com Google. |
+| [database/](database/) | Conexão e persistência de usuários. |
+| [model/](model/) | Representação de usuários e sessões. |
+| [ui/](ui/) | Telas e componentes JavaFX. |
+| [util/](util/) | Validações, alertas, recursos e tratamento de senhas. |
 
-## Arquivos e finalidade
-
-| Arquivo | Finalidade |
-| :--- | :--- |
-| [Autenticacao.java](auth/Autenticacao.java) | Validação das credenciais de login. |
-| [Main.java](Main.java) | Inicialização e interface principal da aplicação. |
-| [PainelPrincipal.java](ui/PainelPrincipal.java) | Painel exibido após a autenticação. |
-
-## Navegação nesta pasta
-
-- [Autenticação](auth/) — Validação de contas e autenticação Google.
-- [Dados e persistência](database/) — Modelagem e persistência.
-- [Usuário e sessão](model/) — Usuário e sessão.
-- [Telas e componentes](ui/) — Telas e componentes JavaFX.
-- [Utilitários](util/) — Validação, alertas e carregamento de recursos.
+A classe `Main.java` inicializa a aplicação.
