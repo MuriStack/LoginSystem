@@ -1,16 +1,12 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+# Documentação
 
-# Documentação do projeto
+[Voltar ao LoginSystem](../README.md)
 
-[LoginSystem](../README.md)
+Esta seção reúne a documentação técnica e visual que acompanha a aplicação.
 
-Documentação produzida pela equipe sobre este projeto. Materiais externos de consulta pertencem a support/.
+## Conteúdo
 
-## Onde encontrar cada parte
-
-| Pasta | O que você encontra |
-| :--- | :--- |
-| [diagrams/](diagrams/README.md) | Fluxogramas e diagramas de arquitetura; UML fica em docs/uml/ e modelagem de banco em database/. |
-| [presentations/](presentations/README.md) | Slides e materiais de apresentação e demonstração do projeto. |
-| [ui-ux/](ui-ux/README.md) | Planejamento das interfaces e da experiência do usuário. |
-| [uml/](uml/README.md) | Diagramas UML de classes, casos de uso, sequência e atividades. |
+| Diretório | Descrição |
+| --- | --- |
+| [diagrams/](diagrams/README.md) | Fluxo de autenticação e visão geral da arquitetura. |
+| [ui-ux/](ui-ux/README.md) | Referências visuais e propostas de interface. |
