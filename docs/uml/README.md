@@ -1,10 +1,8 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+# Relações entre os componentes
 
-# Modelagem UML
+[Voltar à documentação](../README.md)
 
-[LoginSystem](../../README.md) · [Documentação do projeto](../README.md)
-
-Recorte do fluxo de entrada. As setas mostram uso ou dependência, não herança.
+O diagrama apresenta as principais dependências entre as telas, os serviços de autenticação, a persistência e a sessão do usuário.
 
 ```mermaid
 classDiagram
