@@ -2,10 +2,6 @@
 
 Aplicação desktop de autenticação de usuários desenvolvida em **Java** e **JavaFX**, com persistência em **MySQL** e opção de login com conta Google.
 
-![Proposta visual da tela de login](docs/ui-ux/mockups/V.3.0.png)
-
-<sub>Imagem conceitual da interface; não representa uma captura da versão em execução.</sub>
-
 ## Funcionalidades
 
 - Cadastro de contas locais.
@@ -22,46 +18,42 @@ Aplicação desktop de autenticação de usuários desenvolvida em **Java** e **
 - **MySQL 8.0.16+**
 - **JDBC / MySQL Connector/J**
 - **OAuth 2.0 com PKCE** para autenticação Google
-- **Maven** para gerenciamento e execução do projeto
+- **Maven**
 
-## Como executar
+## Requisitos
 
-O projeto inclui Maven Wrapper e um script de inicialização para Linux e macOS.
-
-### Requisitos
-
-- JDK 17 ou superior instalado e disponível no `PATH`.
+- JDK 17 ou superior.
+- Apache Maven instalado e disponível no `PATH`.
 - MySQL Server 8.0.16 ou superior instalado e em execução.
 - Comandos `mysql` e `mysqladmin` disponíveis no `PATH`.
-- Acesso à internet na primeira execução para baixar as dependências.
+- Acesso à internet para baixar dependências Maven.
 
-### Linux e macOS
+## Execução no Linux
 
 Clone o repositório e execute:
 
 ```bash
 git clone https://github.com/MuriStack/LoginSystem.git
 cd LoginSystem
+chmod +x run.sh
 ./run.sh
 ```
 
 Na primeira execução, o script solicita a senha administrativa do MySQL, prepara o banco e a tabela necessários, cria um usuário exclusivo para a aplicação, gera uma senha local e inicia o sistema. A configuração é armazenada em `resources/db.properties`, arquivo ignorado pelo Git.
 
-Nas execuções seguintes, basta utilizar novamente `./run.sh`.
+Nas execuções seguintes, basta executar novamente `./run.sh`.
 
-O script não instala nem inicia o servidor MySQL. O serviço precisa estar em execução e permitir autenticação administrativa por senha. Se a instalação local utilizar autenticação por socket, consulte as instruções de configuração manual em [Banco de dados](database/README.md).
+O script não instala nem inicia o servidor MySQL. O serviço precisa estar em execução e permitir autenticação administrativa por senha. Se a instalação local utilizar autenticação por socket, configure a conexão manualmente.
 
-### Windows
+## Execução manual
 
-O arquivo `run.cmd` não realiza a preparação automática do banco. É necessário configurar o MySQL e as propriedades de conexão antes de iniciar a aplicação.
-
-### Execução pelo Maven
-
-Depois de configurar o banco e as propriedades de conexão, também é possível iniciar o projeto com:
+Depois de configurar o MySQL e as propriedades de conexão, execute na raiz do projeto:
 
 ```bash
-./mvnw javafx:run
+mvn javafx:run
 ```
+
+No Windows, também é possível executar esse comando pelo terminal após instalar Java, Maven e MySQL e configurar o banco.
 
 As variáveis de ambiente `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`, quando definidas, prevalecem sobre os valores do arquivo local.
 
@@ -78,35 +70,9 @@ O fluxo utiliza OAuth 2.0 com PKCE e abre o navegador padrão para autenticaçã
 
 Contas Google são registradas na tabela `usuarios` com o provedor e o identificador da conta. O sistema não associa automaticamente uma conta Google a uma conta local já existente com o mesmo e-mail.
 
-## Estrutura do projeto
+## Banco de dados
 
-```text
-LoginSystem/
-├── database/
-│   ├── DER/
-│   ├── DL/
-│   ├── scripts/
-│   └── README.md
-├── docs/
-│   ├── diagrams/
-│   ├── ui-ux/
-│   └── uml/
-├── lib/
-├── resources/
-├── src/
-├── .gitignore
-├── LICENSE
-├── pom.xml
-├── run.sh
-└── run.cmd
-```
-
-## Documentação
-
-- [Banco de dados e configuração](database/README.md)
-- [Arquitetura e fluxo de autenticação](docs/diagrams/README.md)
-- [Relações entre os componentes](docs/uml/README.md)
-- [Interface e propostas visuais](docs/ui-ux/README.md)
+O esquema SQL utilizado pela aplicação está em [database/scripts/schema.sql](database/scripts/schema.sql). O script `run.sh` prepara o banco automaticamente em uma instalação nova.
 
 ## Segurança
 
