@@ -1,14 +1,14 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/acesso.svg" width="34" height="34" alt="">
+# Recursos da aplicação
 
-# Imagens e recursos visuais
+[Voltar ao LoginSystem](../README.md)
 
-[LoginSystem](../README.md)
+Arquivos utilizados pela aplicação durante a execução, incluindo imagens, ícones, estilos e modelos de configuração.
 
-Recursos consumidos pela aplicação durante sua execução, como imagens, ícones, FXML e CSS. Documentos de consulta pertencem a support/.
+| Diretório/arquivo | Finalidade |
+| --- | --- |
+| [icons/](icons/README.md) | Ícones utilizados nas interfaces. |
+| [images/](images/README.md) | Imagens e recursos visuais. |
+| `db.properties.example` | Modelo de configuração da conexão MySQL. |
+| `google.properties.example` | Modelo de configuração OAuth do Google. |
 
-## Onde encontrar cada parte
-
-| Pasta | O que você encontra |
-| :--- | :--- |
-| [icons/](icons/README.md) | Ícones utilizados nas interfaces e nas janelas da aplicação. |
-| [images/](images/README.md) | Imagens e texturas utilizadas na interface ou na cena 3D. |
+Os arquivos de configuração com credenciais reais devem permanecer locais e não devem ser enviados ao Git.
