@@ -27,7 +27,7 @@ public class PainelPrincipal {
         Label titulo = new Label("Bem-vindo, " + sessao.getUsuario() + "!");
         titulo.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1b4332;");
 
-        Label subtitulo = new Label("Painel Principal - Horizon Earth");
+        Label subtitulo = new Label("Painel Principal - LoginSystem");
         subtitulo.setStyle("-fx-font-size: 14px; -fx-text-fill: #52796f;");
 
         // Informações da sessão (horário capturado no login)
@@ -58,7 +58,7 @@ public class PainelPrincipal {
 
         Scene cena = new Scene(painel, 500, 350);
 
-        stage.setTitle("Painel Principal - Horizon Earth");
+        stage.setTitle("Painel Principal - LoginSystem");
         stage.setScene(cena);
         stage.setResizable(false);
         stage.centerOnScreen();
