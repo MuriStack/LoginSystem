@@ -1,132 +1,115 @@
-<p align="left">
-  <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/acesso.svg" width="48" height="48" alt="Ícone do LoginSystem">
-</p>
-
 # LoginSystem
 
-**Autenticação de usuários para os projetos da Horizon Earth.** Aplicação desktop desenvolvida em Java e JavaFX · versão **3.0.0**.
+Aplicação desktop de autenticação de usuários desenvolvida em **Java** e **JavaFX**, com persistência em **MySQL** e opção de login com conta Google.
 
-[Como executar](#como-executar) · [Login com Google](#login-com-o-google) · [Banco de dados](database/README.md) · [Documentação](docs/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
+![Proposta visual da tela de login](docs/ui-ux/mockups/V.3.0.png)
 
-## Objetivo
+<sub>Imagem conceitual da interface; não representa uma captura da versão em execução.</sub>
 
-Oferecer uma entrada autenticada para usuários, com cadastro de contas, validação de credenciais e suporte opcional à autenticação por uma conta Google.
+## Funcionalidades
 
-## Funcionalidades atuais
+- Cadastro de contas locais.
+- Autenticação por nome de usuário e senha.
+- Autenticação opcional com conta Google.
+- Consulta das informações da sessão autenticada.
+- Encerramento da sessão e retorno à tela de login.
+- Persistência de usuários em banco de dados MySQL.
 
-- Cadastrar uma conta local.
-- Entrar com nome de usuário e senha.
-- Autenticar com Google quando as credenciais OAuth estiverem configuradas.
-- Consultar as informações da sessão autenticada.
-- Sair do painel e retornar à tela de login.
+## Tecnologias
 
-> A integração deste módulo com a Agenda de Contatos e o HorizonSoftware será tratada em uma etapa posterior. A versão atual mantém o fluxo de autenticação e painel de sessão descrito acima.
-
-## Demonstração visual
-
-![Proposta visual da tela de login do LoginSystem](docs/ui-ux/mockups/V.3.0.png)
-
-<sub>Imagem de mockup/proposta visual, não captura de tela de execução.</sub>
-
-## Tecnologias utilizadas
-
-- **Java** e **JavaFX** para a aplicação desktop.
-- **MySQL 8.0.16 ou superior** para armazenar as contas.
-- **JDBC / MySQL Connector/J** para a conexão com o banco.
-- **OAuth 2.0 com PKCE** para a autenticação opcional com Google.
-- **Eclipse** como ambiente de desenvolvimento documentado.
+- **Java 17+**
+- **JavaFX**
+- **MySQL 8.0.16+**
+- **JDBC / MySQL Connector/J**
+- **OAuth 2.0 com PKCE** para autenticação Google
+- **Maven** para gerenciamento e execução do projeto
 
 ## Como executar
 
-O projeto usa Maven Wrapper e baixa o JavaFX na primeira compilação. O banco é um MySQL instalado e executado diretamente no computador.
+O projeto inclui Maven Wrapper e um script de inicialização para Linux e macOS.
 
 ### Requisitos
 
-- JDK 17 ou superior (`java` disponível no `PATH`).
-- MySQL Server 8.0.16 ou superior instalado e em execução, com `mysql` e `mysqladmin` disponíveis no `PATH`.
-- A senha administrativa do MySQL (`root`) na primeira execução.
-- Conexão à internet na primeira execução para baixar Maven e JavaFX.
+- JDK 17 ou superior instalado e disponível no `PATH`.
+- MySQL Server 8.0.16 ou superior instalado e em execução.
+- Comandos `mysql` e `mysqladmin` disponíveis no `PATH`.
+- Acesso à internet na primeira execução para baixar as dependências.
 
-### Clonar e iniciar (Linux/macOS)
+### Linux e macOS
 
-~~~bash
-git clone https://github.com/Horizon-Earth/LoginSystem.git
+Clone o repositório e execute:
+
+```bash
+git clone https://github.com/MuriStack/LoginSystem.git
 cd LoginSystem
 ./run.sh
-~~~
+```
 
-O serviço MySQL precisa estar instalado e iniciado antes de rodar o script. Na primeira execução, `run.sh` pede a senha administrativa do MySQL sem exibi-la, cria o banco, a tabela e um usuário exclusivo da aplicação, gera uma senha local e inicia o programa. A configuração fica em `resources/db.properties`, com permissões restritas, e esse arquivo é ignorado pelo Git. Nas próximas execuções, basta rodar `./run.sh` novamente; não é necessário instalar Maven nem JavaFX manualmente.
+Na primeira execução, o script solicita a senha administrativa do MySQL, prepara o banco e a tabela necessários, cria um usuário exclusivo para a aplicação, gera uma senha local e inicia o sistema. A configuração é armazenada em `resources/db.properties`, arquivo ignorado pelo Git.
 
-O script não instala nem inicia o servidor MySQL e precisa conseguir autenticar como `root` usando a senha informada. Se o MySQL local usa autenticação por socket sem senha, configure uma forma de autenticação administrativa por senha ou execute a configuração manual descrita em `database/README.md`.
+Nas execuções seguintes, basta utilizar novamente `./run.sh`.
 
-**Windows:** o `run.cmd` não executa o bootstrap automático do banco. O fluxo de preparação automática descrito acima é pelo `run.sh` em Linux/macOS.
+O script não instala nem inicia o servidor MySQL. O serviço precisa estar em execução e permitir autenticação administrativa por senha. Se a instalação local utilizar autenticação por socket, consulte as instruções de configuração manual em [Banco de dados](database/README.md).
 
-**Eclipse:** importe a pasta como **Existing Maven Project**, use `loginsystem.Main` e configure a pasta de trabalho como raiz do repositório. O banco deve estar iniciado e `resources/db.properties` criado. Também é possível iniciar com `./mvnw javafx:run` depois da preparação inicial.
+### Windows
 
-As variáveis `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`, quando definidas, prevalecem sobre o arquivo local. Os endpoints OAuth e o código das integrações estão visíveis neste repositório.
+O arquivo `run.cmd` não realiza a preparação automática do banco. É necessário configurar o MySQL e as propriedades de conexão antes de iniciar a aplicação.
 
-## Login com o Google
+### Execução pelo Maven
 
-O login local por usuário e senha funciona sem configurar o Google. A autenticação Google é opcional e requer credenciais OAuth próprias:
+Depois de configurar o banco e as propriedades de conexão, também é possível iniciar o projeto com:
 
-1. Configure uma credencial OAuth 2.0 do tipo **Aplicativo para computador (Desktop)** no Google Cloud.
+```bash
+./mvnw javafx:run
+```
+
+As variáveis de ambiente `LOGINSYSTEM_DB_URL`, `LOGINSYSTEM_DB_USER` e `LOGINSYSTEM_DB_PASSWORD`, quando definidas, prevalecem sobre os valores do arquivo local.
+
+## Login com Google
+
+A autenticação local funciona sem qualquer configuração do Google. Para habilitar o login Google:
+
+1. Crie uma credencial OAuth 2.0 do tipo **Aplicativo para computador (Desktop)** no Google Cloud.
 2. Copie `resources/google.properties.example` para `resources/google.properties`.
-3. Informe Client ID e Client Secret da credencial local.
-4. Inclua as contas de teste nas configurações de consentimento, quando aplicável.
+3. Informe o Client ID e o Client Secret da sua credencial.
+4. Configure as contas de teste na tela de consentimento, quando necessário.
 
-O fluxo OAuth 2.0 com PKCE, os endpoints públicos do Google e a lógica de callback estão visíveis em `src/loginsystem/auth/AutenticacaoGoogle.java`. As credenciais reais ficam em `resources/google.properties`, que é ignorado pelo Git. Mesmo em projeto educacional, não publique secrets reais: quem clonar pode cadastrar as próprias credenciais no arquivo local. O sistema só aceita e-mails verificados pelo Google.
+O fluxo utiliza OAuth 2.0 com PKCE e abre o navegador padrão para autenticação. As credenciais reais devem permanecer no arquivo local `resources/google.properties`, que é ignorado pelo Git.
 
-Contas Google são registradas na tabela `usuarios` com `provedor = 'google'` e identificador Google. Se um e-mail já estiver cadastrado com senha, o LoginSystem não combina automaticamente as duas contas; nesse caso, a pessoa deve entrar com a conta local.
+Contas Google são registradas na tabela `usuarios) com o provedor e o identificador da conta. O sistema não associa automaticamente uma conta Google a uma conta local já existente com o mesmo e-mail.
 
-Para detalhes do fluxo OAuth e da estrutura do banco, consulte a documentação do código e a pasta `database/`.
+## Estrutura do projeto
 
-## Organização do repositório
-
-~~~text
+```text
 LoginSystem/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── src/          # Código-fonte Java organizado por pacotes
-├── resources/    # Ícones, imagens, estilos e exemplos de configuração
 ├── database/
-│   ├── DER/      # Diagrama entidade-relacionamento
-│   ├── DL/       # Diagrama do modelo lógico
-│   └── scripts/  # Criação do banco
-├── lib/          # Driver MySQL Connector/J utilizado pelo projeto
-├── docs/         # UML, diagramas, UI/UX e apresentações
-└── support/      # Materiais de apoio
-~~~
+│   ├── scripts/
+│   └── README.md
+├── docs/
+│   ├── diagrams/
+│   └── ui-ux/
+├── lib/
+├── resources/
+├── src/
+├── .gitignore
+├── LICENSE
+├── pom.xml
+├── run.sh
+└── run.cmd
+```
 
 ## Documentação
 
-- [Visão geral da documentação](docs/README.md)
-- [Código-fonte e pacotes](src/README.md)
-- [Modelagem e scripts SQL](database/README.md)
-- [Diagramas e arquitetura](docs/diagrams/README.md)
-- [UML](docs/uml/README.md)
-- [Wireframes, mockups e protótipos](docs/ui-ux/README.md)
-- [Roteiro de apresentação](docs/presentations/README.md)
-- [Materiais de apoio](support/README.md)
+- [Banco de dados e configuração](database/README.md)
+- [Arquitetura e fluxo de autenticação](docs/diagrams/README.md)
+- [Interface e propostas visuais](docs/ui-ux/README.md)
 
-## Equipe
+## Segurança
 
-Projeto desenvolvido pela equipe **Horizon Earth**. Consulte os [integrantes e suas funções no perfil da organização](https://github.com/Horizon-Earth#equipe).
+- Não versione senhas, tokens, Client Secrets ou arquivos locais de configuração.
+- Não compartilhe `resources/db.properties` nem `resources/google.properties`.
+- Utilize credenciais próprias ao configurar a autenticação Google.
 
-## Histórico de versões
+## Licença
 
-<details>
-<summary>Ver histórico</summary>
-
-| Versão | Descrição |
-| --- | --- |
-| **v3.0.0** | Login com Google via OAuth 2.0, PKCE, navegador externo e callback local. |
-| **v2.0.0** | Persistência em MySQL, cadastro de usuários, senhas com hash e sal e validação de credenciais no banco. |
-| **v1.4.0** | Organização do código em pacotes por responsabilidade e painel de sessão. |
-| **v1.0.0** | Primeira versão funcional com tela de login e painel principal. |
-
-</details>
-
-## Licença e segurança
-
-Os materiais próprios seguem a [licença MIT](LICENSE). Nunca publique senhas do banco, `db.properties`, `google.properties` ou Client Secrets.
+Este projeto está disponível sob a [licença MIT](LICENSE).
