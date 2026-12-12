@@ -22,7 +22,7 @@ import loginsystem.util.Alertas;
 import loginsystem.util.Recursos;
 
 /**
- * Tela de login do Horizon Earth.
+ * Tela de login do LoginSystem.
  * Só entra quem já está cadastrado no banco; quem não tem conta
  * usa o link "Cadastre-se" (TelaCadastro).
  */
@@ -36,7 +36,7 @@ public class TelaLogin {
 
     public void mostrar() {
 
-        Label titulo = new Label("Horizon");
+        Label titulo = new Label("LoginSystem");
         titulo.getStyleClass().add("titulo-card");
 
         Label subtitulo = new Label("Entre para acessar o aplicativo");
