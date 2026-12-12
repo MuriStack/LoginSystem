@@ -1,13 +1,11 @@
-<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/acesso.svg" width="34" height="34" alt="">
-
 # Código-fonte
 
-[LoginSystem](../README.md)
+[Voltar ao LoginSystem](../README.md)
 
-Código-fonte da aplicação, organizado em pacotes e classes.
+Código-fonte da aplicação, organizado em pacotes e classes Java.
 
-## Onde encontrar cada parte
+## Organização
 
-| Pasta | O que você encontra |
-| :--- | :--- |
-| [loginsystem/](loginsystem/README.md) | Tela de login, autenticação e painel da sessão em JavaFX. |
+| Diretório | Responsabilidade |
+| --- | --- |
+| [loginsystem/](loginsystem/README.md) | Inicialização, autenticação, persistência, modelos e interface JavaFX. |
